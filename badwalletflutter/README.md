@@ -1,20 +1,39 @@
-# badwalletflutter
+# BadWallet Flutter
 
-A new Flutter project.
+Application mobile Flutter pour la gestion de portefeuille électronique.
 
-## Getting Started
+## Fonctionnalités
 
-This project is a starting point for a Flutter application.
+- Connexion par numéro de téléphone
+- Consultation du solde
+- Transfert d'argent
+- Paiement de factures
+- Historique des transactions
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter
+- Dart
+- Provider (gestion d'état)
+- HTTP (appels API)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Installation
+git clone https://github.com/Kharygueye05/ExameFlutter.git
+cd ExameFlutter
+flutter pub get
+flutter run
+Backend requis
+L'application consomme les APIs :
 
+BadWallet API : http://localhost:8082
 
+Payment Service : http://localhost:8081
 
+Tests
+Compte	Numéro
+Admin	770000001
+Agent	770000002
+Client	770000003
+APK
+L'APK installable se trouve dans :
+build/app/outputs/flutter-apk/app-release.apk

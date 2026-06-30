@@ -37,17 +37,14 @@ class _LoginScreenState extends State<LoginScreen> {
     
     if (cleaned.isEmpty) return '';
     
-    // Si le numéro commence par 221 et a 12 chiffres, ajouter +
     if (cleaned.startsWith('221') && cleaned.length == 12) {
       return '+$cleaned';
     }
     
-    // Si le numéro a 9 chiffres (77, 78, 76), ajouter +221
     if (cleaned.length == 9) {
       return '+221$cleaned';
     }
     
-    // Sinon, essayer d'ajouter +221
     if (!phone.startsWith('+')) {
       return '+221$cleaned';
     }
@@ -63,8 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     final formattedPhone = _formatPhone(phone);
-    print('Numéro formaté: $formattedPhone'); // Pour déboguer
-
+    print('Numéro formaté: $formattedPhone'); 
     setState(() {
       _isLoading = true;
       _error = '';
@@ -111,10 +107,41 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(
-                  Icons.account_balance_wallet,
-                  size: 70,
-                  color: Colors.white,
+                Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: [Colors.amber.shade400, Colors.orange.shade700],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.3),
+                        blurRadius: 20,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: Text(
+                      'B',
+                      style: GoogleFonts.poppins(
+                        fontSize: 36,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        shadows: [
+                          Shadow(
+                            offset: const Offset(2, 2),
+                            blurRadius: 4,
+                            color: Colors.black.withOpacity(0.3),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Text(
